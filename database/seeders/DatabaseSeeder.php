@@ -30,6 +30,8 @@ class DatabaseSeeder extends Seeder
             MockExamSeeder::class,
             ChatSeeder::class,
             CertificateSeeder::class,
+            QaThreadSeeder::class,  // 20261130 追加  MN
+            QaReplySeeder::class,  // 20261130 追加  MN
         ]);
     }
 }
