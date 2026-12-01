@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\QaThread;
 
-use App\Enums\UserRole;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -25,17 +24,10 @@ class StoreRequest extends FormRequest
      */
     public function rules(): array
     {
-        $certificationExistsRule = Rule::exists('certifications', 'id');
-
-        // 管理者以外は公開済資格のみ対象とする
-        if ($this->user()?->role !== UserRole::Admin) {
-            $certificationExistsRule = $certificationExistsRule->where('is_published', true);
-        }
-
         return [
-            'certification_id' => ['required', 'string', $certificationExistsRule],
-            'title' => ['required', 'string', 'max:200'],
-            'body' => ['required', 'string', 'max:5000'],
+            'certification_id' => ['required', 'ulid', Rule::exists('certifications', 'id')->where('status', 'published')],
+            'title' => ['required', 'string', 'max:200', 'not_regex:/\A[\s\p{Z}]*\z/u'],
+            'body' => ['required', 'string', 'max:5000', 'not_regex:/\A[\s\p{Z}]*\z/u'],
         ];
     }
 
@@ -45,12 +37,15 @@ class StoreRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'certification_id.required' => '資格を選択してください',
-            'certification_id.exists' => '公開中の資格を選択してください',
-            'title.required' => 'タイトルを入力してください',
+            'certification_id.required' => '資格は必須です',
+            'certification_id.ulid' => '公開中の資格を選んでください',
+            'certification_id.exists' => '公開中の資格を選んでください',
+            'title.required' => 'タイトルは必須です',
             'title.max' => 'タイトルは200文字以内で入力してください',
-            'body.required' => '本文を入力してください',
-            'body.max' => '本文は5000文字以内で入力してください',
+            'title.not_regex' => 'タイトルを入力してください',
+            'body.required' => '質問は必須です',
+            'body.max' => '質問は5000文字以内で入力してください',
+            'body.not_regex' => '質問を入力してください',
         ];
     }
 }

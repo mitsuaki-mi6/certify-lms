@@ -51,30 +51,32 @@ final class IndexAction
         if ($user->role === UserRole::Coach) {
             $certificationIds = $user->coachingCertificationIds();
             $query->whereHas('certification', function (Builder $q) use ($certificationIds): void {
-                $q->where('is_published', true)
+                $q->published()
                     ->whereIn('id', $certificationIds);
             });
         } else {
             $query->whereHas('certification', function (Builder $q): void {
-                $q->where('is_published', true);
+                $q->published();
             });
         }
 
         // 資格IDでの絞り込み
-        if (! empty($filters['certification_id'])) {
+        if (!empty($filters['certification_id'])) {
             $query->where('certification_id', $filters['certification_id']);
         }
 
         // 解決ステータスでの絞り込み
-        if (! empty($filters['status']) && in_array($filters['status'], [
-            QaThreadStatus::Unresolved->value,
-            QaThreadStatus::Resolved->value,
-        ], true)) {
+        if (
+            !empty($filters['status']) && in_array($filters['status'], [
+                QaThreadStatus::Unresolved->value,
+                QaThreadStatus::Resolved->value,
+            ], true)
+        ) {
             $query->where('status', $filters['status']);
         }
 
         // キーワード検索（タイトル＋質問本文＋回答本文の部分一致）
-        if (! empty($filters['keyword'])) {
+        if (!empty($filters['keyword'])) {
             $keyword = $filters['keyword'];
             $query->where(function (Builder $q) use ($keyword): void {
                 $q->where('title', 'like', "%{$keyword}%")
@@ -94,14 +96,14 @@ final class IndexAction
         // 絞り込みUI用の資格一覧を取得する（コーチは公開済かつ担当資格のみ）
         $certifications = $user->role === UserRole::Coach
             ? Certification::query()
-            ->where('is_published', true)
-            ->whereIn('id', $user->coachingCertificationIds())
-            ->orderBy('id')
-            ->get()
+                ->published()
+                ->whereIn('id', $user->coachingCertificationIds())
+                ->orderBy('id')
+                ->get()
             : Certification::query()
-            ->where('is_published', true)
-            ->orderBy('id')
-            ->get();
+                ->published()
+                ->orderBy('id')
+                ->get();
 
         return [
             'threads' => $threads,

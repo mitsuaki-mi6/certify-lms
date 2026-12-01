@@ -24,8 +24,8 @@ class UpdateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:200'],
-            'body' => ['required', 'string', 'max:5000'],
+            'title' => ['required', 'string', 'max:200', 'not_regex:/\A[\s\p{Z}]*\z/u'],
+            'body' => ['required', 'string', 'max:5000', 'not_regex:/\A[\s\p{Z}]*\z/u'],
         ];
     }
 
@@ -35,10 +35,12 @@ class UpdateRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'title.required' => 'タイトルを入力してください',
+            'title.required' => 'タイトルは必須です',
             'title.max' => 'タイトルは200文字以内で入力してください',
-            'body.required' => '本文を入力してください',
-            'body.max' => '本文は5000文字以内で入力してください',
+            'title.not_regex' => 'タイトルを入力してください',
+            'body.required' => '質問は必須です',
+            'body.max' => '質問は5000文字以内で入力してください',
+            'body.not_regex' => '質問を入力してください',
         ];
     }
 }
