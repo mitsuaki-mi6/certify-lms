@@ -42,7 +42,7 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\WeakDrillController;
 use App\Http\Controllers\WeakDrillResultController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Admin\QaThreadController as AdminQaThreadController; // 20261130 追加  MN
+use App\Http\Controllers\QaThreadAdminController;  // 20261130 追加  MN
 use App\Http\Controllers\QaReplyController; // 20261130 追加  MN
 use App\Http\Controllers\QaThreadController; // 20261130 追加  MN
 
@@ -197,10 +197,10 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
         ->name('admin.enrollments.fail');
 
     // 質問掲示板(管理者横断閲覧・削除)
-    Route::get('qa-board', [AdminQaThreadController::class, 'index'])->name('admin.qa-board.index'); // 20261130 追加  MN
-    Route::get('qa-board/{thread}', [AdminQaThreadController::class, 'show'])->name('admin.qa-board.show'); // 20261130 追加  MN
-    Route::delete('qa-board/{thread}', [AdminQaThreadController::class, 'destroy'])->name('admin.qa-board.destroy'); // 20261130 追加  MN
-    Route::delete('qa-board/{thread}/replies/{reply}', [AdminQaThreadController::class, 'destroyReply'])->name('admin.qa-board.replies.destroy'); // 20261130 追加  MN
+    Route::get('qa-board', [QaThreadAdminController::class, 'index'])->name('admin.qa-board.index');  //  20261202 追加 MN
+    Route::get('qa-board/{thread}', [QaThreadAdminController::class, 'show'])->name('admin.qa-board.show');  //  20261202 追加 MN
+    Route::delete('qa-board/{thread}', [QaThreadAdminController::class, 'destroy'])->name('admin.qa-board.destroy');  //  20261202 追加 MN
+    Route::delete('qa-board/{thread}/replies/{reply}', [QaThreadAdminController::class, 'destroyReply'])->name('admin.qa-board.replies.destroy');  //  20261202 追加 MN
 });
 
 // ============================================================
