@@ -76,6 +76,9 @@ class QaThreadPolicy
     // 削除（PG02）
     public function delete(User $auth, QaThread $qaThread): bool
     {
+        if ($auth->role === UserRole::Admin) {
+            return true;
+        }
         return $auth->role === UserRole::Student
             && $auth->status === UserStatus::InProgress
             && $qaThread->user_id === $auth->id

@@ -25,9 +25,9 @@ class QaThreadAdminController extends Controller
     public function index(IndexRequest $request, AdminIndexAction $action): View
     {
         $filters = $request->validated();
-        $result = $action($request->user(), $filters);
+        $result = $action($filters);
 
-        return view('admin.qa-thread.index', [
+        return view('qa-thread.index', [
             'threads' => $result['threads'],
             'certifications' => $result['certifications'],
             'filters' => $filters,
@@ -40,7 +40,7 @@ class QaThreadAdminController extends Controller
     {
         $result = $action($thread);
 
-        return view('admin.qa-thread.show', [
+        return view('qa-thread.show', [
             'thread' => $result['thread'],
         ]);
     }
@@ -56,7 +56,7 @@ class QaThreadAdminController extends Controller
     }
 
     // 回答 削除（管理者）
-    public function destroyReply(QaReply $reply, AdminDestroyReplyAction $action): RedirectResponse
+    public function destroyReply(QaThread $thread, QaReply $reply, AdminDestroyReplyAction $action): RedirectResponse
     {
         $action($reply);
 

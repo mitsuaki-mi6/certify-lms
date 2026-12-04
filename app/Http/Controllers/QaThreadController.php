@@ -16,6 +16,7 @@ use App\UseCases\QaThread\ResolveAction;
 use App\UseCases\QaThread\ShowAction;
 use App\UseCases\QaThread\StoreAction;
 use App\UseCases\QaThread\UpdateAction;
+use App\UseCases\QaThread\UnresolveAction;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 
@@ -133,11 +134,11 @@ class QaThreadController extends Controller
     }
 
     // 質問スレッド 未解決にする
-    public function unresolve(QaThread $thread, ResolveAction $action): RedirectResponse
+    public function unresolve(QaThread $thread, UnresolveAction $action): RedirectResponse
     {
         $this->authorize('unresolve', $thread);
 
-        $action($thread, false);
+        $action($thread);
 
         return redirect()
             ->route('qa-board.show', $thread)

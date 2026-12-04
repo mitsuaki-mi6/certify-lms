@@ -18,7 +18,7 @@ final class DestroyAction
     {
         // 回答が存在する場合は削除せずエラー処理へつなげるため例外を投げる
         if ($thread->replies()->exists()) {
-            throw new DomainException('回答が存在する質問スレッドは削除できません。');
+            throw new DomainException('回答が付いているスレッドは削除できません。');
         }
 
         // 回答ゼロ件の質問スレッドを削除する

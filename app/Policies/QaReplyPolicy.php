@@ -34,7 +34,7 @@ class QaReplyPolicy
             return false;
         }
 
-        $thread = $qaReply->thread;
+        $thread = $qaReply->qaThread;
         $certification = $thread?->certification;
         if ($thread === null || $certification === null || $certification->status !== CertificationStatus::Published) {
             return false;
@@ -73,7 +73,7 @@ class QaReplyPolicy
             return false;
         }
 
-        $thread = $qaReply->thread;
+        $thread = $qaReply->qaThread;
         $certification = $thread?->certification;
         if ($thread === null || $certification === null || $certification->status !== CertificationStatus::Published) {
             return false;
@@ -89,11 +89,15 @@ class QaReplyPolicy
     // 回答削除（PG02・回答投稿者本人のみ）
     public function delete(User $user, QaReply $qaReply): bool
     {
+        if ($user->role === UserRole::Admin) {
+            return true;
+        }
+
         if ($user->status !== UserStatus::InProgress || $qaReply->user_id !== $user->id) {
             return false;
         }
 
-        $thread = $qaReply->thread;
+        $thread = $qaReply->qaThread;
         $certification = $thread?->certification;
         if ($thread === null || $certification === null || $certification->status !== CertificationStatus::Published) {
             return false;
