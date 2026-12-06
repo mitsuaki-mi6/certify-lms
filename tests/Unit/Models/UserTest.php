@@ -13,6 +13,8 @@ use App\Models\Enrollment;
 use App\Models\Invitation;
 use App\Models\Plan;
 use App\Models\User;
+use App\Models\QaReply;  //  20261206 追記　MN
+use App\Models\QaThread;  //  20261206 追記　MN
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
@@ -267,5 +269,98 @@ class UserTest extends TestCase
             User::withTrashed()->find($userId),
             'withTrashed で SoftDelete 済みの user を取得できるはず',
         );
+    }
+
+    //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
+    public function test_ユーザーが投稿したQaThread一覧が取得できる(): void
+    {
+        // Arrange
+        $user = User::factory()->student()->create();
+        $otherUser = User::factory()->student()->create();
+        $certification = Certification::factory()->create();
+
+        $ownThread = QaThread::create([
+            'certification_id' => $certification->id,
+            'user_id' => $user->id,
+            'title' => '自分の質問タイトル',
+            'body' => '自分の質問本文',
+            'status' => 'unresolved',
+        ]);
+        QaThread::create([
+            'certification_id' => $certification->id,
+            'user_id' => $otherUser->id,
+            'title' => '他人の質問タイトル',
+            'body' => '他人の質問本文',
+            'status' => 'unresolved',
+        ]);
+
+        // Act
+        $threads = $user->qaThreads;
+
+        // Assert
+        $this->assertCount(1, $threads);
+        $this->assertTrue($threads->first()->is($ownThread));
+    }
+
+    //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
+    public function test_ユーザーが投稿したQaReply一覧が取得できる(): void
+    {
+        // Arrange
+        $user = User::factory()->student()->create();
+        $otherUser = User::factory()->student()->create();
+        $certification = Certification::factory()->create();
+        $thread = QaThread::create([
+            'certification_id' => $certification->id,
+            'user_id' => $otherUser->id,
+            'title' => '質問タイトル',
+            'body' => '質問本文',
+            'status' => 'unresolved',
+        ]);
+
+        $ownReply = QaReply::create([
+            'qa_thread_id' => $thread->id,
+            'user_id' => $user->id,
+            'body' => '自分の回答本文',
+        ]);
+        QaReply::create([
+            'qa_thread_id' => $thread->id,
+            'user_id' => $otherUser->id,
+            'body' => '他人の回答本文',
+        ]);
+
+        // Act
+        $replies = $user->qaReplies;
+
+        // Assert
+        $this->assertCount(1, $replies);
+        $this->assertTrue($replies->first()->is($ownReply));
+    }
+
+    //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
+    public function test_QaThread投稿がないユーザーの場合は空のコレクションが返る(): void
+    {
+        // Arrange
+        $user = User::factory()->student()->create();
+
+        // Act
+        $threads = $user->qaThreads;
+
+        // Assert
+        $this->assertCount(0, $threads);
+        $this->assertTrue($threads->isEmpty());
+    }
+
+    //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
+    public function test_QaReply投稿がないユーザーの場合は空のコレクションが返る(): void
+    {
+        // Arrange
+        $user = User::factory()->student()->create();
+
+        // Act
+        $replies = $user->qaReplies;
+
+        // Assert
+        $this->assertCount(0, $replies);
+        $this->assertTrue($replies->isEmpty());
     }
 }
