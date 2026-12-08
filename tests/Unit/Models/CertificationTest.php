@@ -12,7 +12,8 @@ use App\Models\CertificationCoachAssignment;
 use App\Models\Enrollment;
 use App\Models\MockExam;
 use App\Models\Part;
-use App\Models\User;
+use App\Models\QaThread;
+use App\Models\User;  //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -129,5 +130,50 @@ class CertificationTest extends TestCase
 
         // Assert
         $this->assertInstanceOf(Carbon::class, $fresh->published_at);
+    }
+
+    //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
+    public function test_資格に紐づく_qa_thread一覧が取得できる(): void
+    {
+        // Arrange
+        $certification = Certification::factory()->create();
+        $otherCertification = Certification::factory()->create();
+        $user = User::factory()->student()->create();
+
+        $ownThread = QaThread::create([
+            'certification_id' => $certification->id,
+            'user_id' => $user->id,
+            'title' => '対象資格の質問タイトル',
+            'body' => '対象資格の質問本文',
+            'status' => 'unresolved',
+        ]);
+        QaThread::create([
+            'certification_id' => $otherCertification->id,
+            'user_id' => $user->id,
+            'title' => '別資格の質問タイトル',
+            'body' => '別資格の質問本文',
+            'status' => 'unresolved',
+        ]);
+
+        // Act
+        $threads = $certification->qaThreads;
+
+        // Assert
+        $this->assertCount(1, $threads);
+        $this->assertTrue($threads->first()->is($ownThread));
+    }
+
+    //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
+    public function test_紐づく_qa_threadがない資格の場合は空のコレクションが返る(): void
+    {
+        // Arrange
+        $certification = Certification::factory()->create();
+
+        // Act
+        $threads = $certification->qaThreads;
+
+        // Assert
+        $this->assertCount(0, $threads);
+        $this->assertTrue($threads->isEmpty());
     }
 }
