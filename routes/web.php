@@ -17,7 +17,8 @@ use App\Http\Controllers\EnrollmentManagementController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\LearningHourTargetController;
 use App\Http\Controllers\MeetingController;
-use App\Http\Controllers\MeetingQuotaHistoryController;
+use App\Http\Controllers\MeetingPackController;
+use App\Http\Controllers\MeetingQuotaHistoryController; // 20261208 追加 MN
 use App\Http\Controllers\MockExamAnswerController;
 use App\Http\Controllers\MockExamCatalogController;
 use App\Http\Controllers\MockExamController;
@@ -196,11 +197,23 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::post('enrollments/{enrollment}/fail', [EnrollmentManagementController::class, 'fail'])
         ->name('admin.enrollments.fail');
 
-    // 質問掲示板(管理者横断閲覧・削除)
-    Route::get('qa-board', [QaThreadAdminController::class, 'index'])->name('admin.qa-board.index');  //  20261202 追加 MN
-    Route::get('qa-board/{thread}', [QaThreadAdminController::class, 'show'])->name('admin.qa-board.show');  //  20261202 追加 MN
-    Route::delete('qa-board/{thread}', [QaThreadAdminController::class, 'destroy'])->name('admin.qa-board.destroy');  //  20261202 追加 MN
-    Route::delete('qa-board/{thread}/replies/{reply}', [QaThreadAdminController::class, 'destroyReply'])->name('admin.qa-board.replies.destroy');  //  20261202 追加 MN
+    // 質問掲示板(管理者横断閲覧・削除)  20261202 追加 MN
+    Route::get('qa-board', [QaThreadAdminController::class, 'index'])->name('admin.qa-board.index');
+    Route::get('qa-board/{thread}', [QaThreadAdminController::class, 'show'])->name('admin.qa-board.show');
+    Route::delete('qa-board/{thread}', [QaThreadAdminController::class, 'destroy'])->name('admin.qa-board.destroy');
+    Route::delete('qa-board/{thread}/replies/{reply}', [QaThreadAdminController::class, 'destroyReply'])->name('admin.qa-board.replies.destroy');
+
+    //  面談パックマスタ管理  20261208 追加 MN
+    Route::get('meeting-packs', [MeetingPackController::class, 'index'])->name('admin.meeting-packs.index');
+    Route::get('meeting-packs/create', [MeetingPackController::class, 'create'])->name('admin.meeting-packs.create');
+    Route::post('meeting-packs', [MeetingPackController::class, 'store'])->name('admin.meeting-packs.store');
+    Route::get('meeting-packs/{plan}', [MeetingPackController::class, 'show'])->name('admin.meeting-packs.show');
+    Route::get('meeting-packs/{plan}/edit', [MeetingPackController::class, 'edit'])->name('admin.meeting-packs.edit');
+    Route::patch('meeting-packs/{plan}', [MeetingPackController::class, 'update'])->name('admin.meeting-packs.update');
+    Route::delete('meeting-packs/{plan}', [MeetingPackController::class, 'destroy'])->name('admin.meeting-packs.destroy');
+    Route::post('meeting-packs/{plan}/publish', [MeetingPackController::class, 'publish'])->name('admin.meeting-packs.publish');
+    Route::post('meeting-packs/{plan}/archive', [MeetingPackController::class, 'archive'])->name('admin.meeting-packs.archive');
+    Route::post('meeting-packs/{plan}/unarchive', [MeetingPackController::class, 'unarchive'])->name('admin.meeting-packs.unarchive');
 });
 
 // ============================================================
