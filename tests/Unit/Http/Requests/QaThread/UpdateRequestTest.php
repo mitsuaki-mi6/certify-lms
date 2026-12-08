@@ -18,7 +18,7 @@ class UpdateRequestTest extends TestCase
     public function test_有効なtitle・bodyで通過する(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         $data = [
             'title' => '更新後のスレッドタイトル',
             'body' => '更新後の質問本文です。',
@@ -39,7 +39,7 @@ class UpdateRequestTest extends TestCase
     public function test_titleが200文字ちょうどで通過する(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         $data = [
             'title' => str_repeat('あ', 200),
             'body' => '更新後の質問本文です。',
@@ -60,7 +60,7 @@ class UpdateRequestTest extends TestCase
     public function test_bodyが5000文字ちょうどで通過する(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         $data = [
             'title' => '更新後のスレッドタイトル',
             'body' => str_repeat('あ', 5000),
@@ -81,7 +81,7 @@ class UpdateRequestTest extends TestCase
     public function test_データ（タイトル、質問本文）未入力でエラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         // 入力データ無し
         $data = [];
 
@@ -108,7 +108,7 @@ class UpdateRequestTest extends TestCase
     public function test_titleが201文字でエラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
 
         $data = [
             'title' => str_repeat('あ', 201),
@@ -134,7 +134,7 @@ class UpdateRequestTest extends TestCase
     public function test_bodyが5001文字でエラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
 
         $data = [
             'title' => '更新後のスレッドタイトル',
@@ -160,7 +160,7 @@ class UpdateRequestTest extends TestCase
     public function test_titleが半角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
 
         $data = [
             'title' => ' ',  // 半角スペースのみ
@@ -186,7 +186,7 @@ class UpdateRequestTest extends TestCase
     public function test_titleが全角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
 
         $data = [
             'title' => '　　',  // 全角スペースのみ
@@ -212,7 +212,7 @@ class UpdateRequestTest extends TestCase
     public function test_bodyが半角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
 
         $data = [
             'title' => '更新後のスレッドタイトル',
@@ -238,7 +238,7 @@ class UpdateRequestTest extends TestCase
     public function test_bodyが全角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
 
         $data = [
             'title' => '更新後のスレッドタイトル',

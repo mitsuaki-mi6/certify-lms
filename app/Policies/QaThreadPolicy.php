@@ -79,6 +79,7 @@ class QaThreadPolicy
         if ($auth->role === UserRole::Admin) {
             return true;
         }
+
         return $auth->role === UserRole::Student
             && $auth->status === UserStatus::InProgress
             && $qaThread->user_id === $auth->id

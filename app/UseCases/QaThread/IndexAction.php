@@ -23,6 +23,7 @@ use Illuminate\Database\Eloquent\Collection;
  *     certification_id?: string|null,
  *     status?: string|null,
  * }  $filters
+ *
  * @return array{
  *     threads: LengthAwarePaginator<int, QaThread>,
  *     certifications: Collection<int, Certification>,
@@ -38,6 +39,7 @@ final class IndexAction
      *     certification_id?: string|null,
      *     status?: string|null,
      * }  $filters
+     *
      * @return array<string, mixed>
      */
     public function __invoke(User $user, array $filters = []): array
@@ -61,13 +63,13 @@ final class IndexAction
         }
 
         // 資格IDでの絞り込み
-        if (!empty($filters['certification_id'])) {
+        if (! empty($filters['certification_id'])) {
             $query->where('certification_id', $filters['certification_id']);
         }
 
         // 解決ステータスでの絞り込み
         if (
-            !empty($filters['status']) && in_array($filters['status'], [
+            ! empty($filters['status']) && in_array($filters['status'], [
                 QaThreadStatus::Unresolved->value,
                 QaThreadStatus::Resolved->value,
             ], true)
@@ -76,7 +78,7 @@ final class IndexAction
         }
 
         // キーワード検索（タイトル＋質問本文＋回答本文の部分一致）
-        if (!empty($filters['keyword'])) {
+        if (! empty($filters['keyword'])) {
             $keyword = $filters['keyword'];
             $query->where(function (Builder $q) use ($keyword): void {
                 $q->where('title', 'like', "%{$keyword}%")

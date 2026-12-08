@@ -18,7 +18,7 @@ class UpdateRequestTest extends TestCase
     public function test_有効なbodyで通過する(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         $data = [
             'body' => '回答の本文です。',
         ];
@@ -38,7 +38,7 @@ class UpdateRequestTest extends TestCase
     public function test_bodyが5000文字ちょうどで通過する(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         $data = [
             'body' => str_repeat('あ', 5000),
         ];
@@ -58,7 +58,7 @@ class UpdateRequestTest extends TestCase
     public function test_bodyが5001文字でエラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         $data = [
             'body' => str_repeat('あ', 5001),
         ];
@@ -82,7 +82,7 @@ class UpdateRequestTest extends TestCase
     public function test_bodyが未入力でエラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         // 入力データ無し
         $data = [];
 
@@ -105,7 +105,7 @@ class UpdateRequestTest extends TestCase
     public function test_bodyが半角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         $data = [
             'body' => '  ',  // 半角スペースのみ
         ];
@@ -129,7 +129,7 @@ class UpdateRequestTest extends TestCase
     public function test_bodyが全角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new UpdateRequest();
+        $request = new UpdateRequest;
         $data = [
             'body' => '　　',  // 全角スペースのみ
         ];

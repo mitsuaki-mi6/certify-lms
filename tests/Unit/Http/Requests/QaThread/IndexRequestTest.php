@@ -22,7 +22,7 @@ class IndexRequestTest extends TestCase
     public function test_有効なクエリでバリデーションを通過する(): void
     {
         // Arrange
-        $request = new IndexRequest();
+        $request = new IndexRequest;
 
         // 有効なクエリパラメータを作成
         $data = [
@@ -48,7 +48,7 @@ class IndexRequestTest extends TestCase
     public function test_クエリパラメータ未指定（空配列）で通過する(): void
     {
         // Arrange
-        $request = new IndexRequest();
+        $request = new IndexRequest;
 
         // 全てのパラメータを未指定（空配列）
         $data = [];
@@ -68,7 +68,7 @@ class IndexRequestTest extends TestCase
     public function test_keywordが100文字ちょうどで通過する(): void
     {
         // Arrange
-        $request = new IndexRequest();
+        $request = new IndexRequest;
 
         // 100文字のキーワード
         $data = [
@@ -90,7 +90,7 @@ class IndexRequestTest extends TestCase
     public function test_keywordが101文字でエラーになる(): void
     {
         // Arrange
-        $request = new IndexRequest();
+        $request = new IndexRequest;
 
         // 101文字のキーワード
         $data = [
@@ -113,10 +113,10 @@ class IndexRequestTest extends TestCase
         );
     }
 
-    public function test_certification_idがULID形式でない場合エラーになる(): void
+    public function test_certification_idが_uli_d形式でない場合エラーになる(): void
     {
         // Arrange
-        $request = new IndexRequest();
+        $request = new IndexRequest;
 
         // 存在しない資格ID（ULID形式ではない）を指定
         $data = [
@@ -142,7 +142,7 @@ class IndexRequestTest extends TestCase
     public function test_statusがunresolvedまたはresolved以外でエラーになる(): void
     {
         // Arrange
-        $request = new IndexRequest();
+        $request = new IndexRequest;
 
         // 存在しない status 値を指定
         $data = [
@@ -168,7 +168,7 @@ class IndexRequestTest extends TestCase
     public function test_pageが0でエラーになる(): void
     {
         // Arrange
-        $request = new IndexRequest();
+        $request = new IndexRequest;
 
         // page=0 値を指定
         $data = [
@@ -194,7 +194,7 @@ class IndexRequestTest extends TestCase
     public function test_pageが負数でエラーになる(): void
     {
         // Arrange
-        $request = new IndexRequest();
+        $request = new IndexRequest;
 
         // page=-1 値を指定
         $data = [
@@ -220,7 +220,7 @@ class IndexRequestTest extends TestCase
     public function test_pageが文字列でエラーになる(): void
     {
         // Arrange
-        $request = new IndexRequest();
+        $request = new IndexRequest;
 
         // page=a 値を指定
         $data = [

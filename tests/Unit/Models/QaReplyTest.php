@@ -21,7 +21,7 @@ class QaReplyTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_紐づく親スレッドQaThreadが正しく取得できる(): void
+    public function test_紐づく親スレッド_qa_threadが正しく取得できる(): void
     {
         // Arrange
         $certification = Certification::factory()->create();
@@ -62,7 +62,7 @@ class QaReplyTest extends TestCase
         $this->assertTrue($parentThread->is($thread));
     }
 
-    public function test_紐づく投稿者Userが正しく取得できる(): void
+    public function test_紐づく投稿者_userが正しく取得できる(): void
     {
         // Arrange
         $certification = Certification::factory()->create();
@@ -91,7 +91,7 @@ class QaReplyTest extends TestCase
         $this->assertTrue($author->is($replierUser));
     }
 
-    public function test_新規作成時にULID主キーが正しく付与取得できる(): void
+    public function test_新規作成時に_uli_d主キーが正しく付与取得できる(): void
     {
         // Arrange
         $certification = Certification::factory()->create();

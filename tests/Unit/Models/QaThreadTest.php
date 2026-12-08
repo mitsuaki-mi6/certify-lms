@@ -37,7 +37,7 @@ class QaThreadTest extends TestCase
         ], $overrides));
     }
 
-    public function test_紐づくCertificationリレーションが正しく取得できる(): void
+    public function test_紐づく_certificationリレーションが正しく取得できる(): void
     {
         // Arrange
         $certification = Certification::factory()->create();
@@ -51,7 +51,7 @@ class QaThreadTest extends TestCase
         $this->assertTrue($related->is($certification));
     }
 
-    public function test_紐づく投稿者Userリレーションが正しく取得できる(): void
+    public function test_紐づく投稿者_userリレーションが正しく取得できる(): void
     {
         // Arrange
         $user = User::factory()->student()->create();
@@ -65,7 +65,7 @@ class QaThreadTest extends TestCase
         $this->assertTrue($author->is($user));
     }
 
-    public function test_紐づくRepliesリレーションが正しく取得できる(): void
+    public function test_紐づく_repliesリレーションが正しく取得できる(): void
     {
         // Arrange
         $thread = $this->createThread();
@@ -91,7 +91,7 @@ class QaThreadTest extends TestCase
         $this->assertTrue($replies->first()->is($ownReply));
     }
 
-    public function test_resolved_atがDatetimeCarbonにキャストされる(): void
+    public function test_resolved_atが_datetime_carbonにキャストされる(): void
     {
         // Arrange
         $thread = $this->createThread([

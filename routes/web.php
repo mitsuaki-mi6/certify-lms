@@ -25,6 +25,9 @@ use App\Http\Controllers\MockExamQuestionController;
 use App\Http\Controllers\MockExamSessionController;
 use App\Http\Controllers\MockExamSessionMonitorController;
 use App\Http\Controllers\PartController;
+use App\Http\Controllers\QaReplyController;
+use App\Http\Controllers\QaThreadAdminController;
+use App\Http\Controllers\QaThreadController;
 use App\Http\Controllers\QuestionCategoryController;
 use App\Http\Controllers\QuizHistoryController;
 use App\Http\Controllers\QuizStatsController;
@@ -39,12 +42,9 @@ use App\Http\Controllers\SectionQuizResultController;
 use App\Http\Controllers\Settings\AvailabilityController as SettingsAvailabilityController;
 use App\Http\Controllers\Settings\SettingsDefaultEnrollmentController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\WeakDrillController;
-use App\Http\Controllers\WeakDrillResultController;
-use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\QaThreadAdminController;  // 20261130 追加  MN
-use App\Http\Controllers\QaReplyController; // 20261130 追加  MN
-use App\Http\Controllers\QaThreadController; // 20261130 追加  MN
+use App\Http\Controllers\WeakDrillController;  // 20261130 追加  MN
+use App\Http\Controllers\WeakDrillResultController; // 20261130 追加  MN
+use Illuminate\Support\Facades\Route; // 20261130 追加  MN
 
 Route::get('/', function () {
     return auth()->check()

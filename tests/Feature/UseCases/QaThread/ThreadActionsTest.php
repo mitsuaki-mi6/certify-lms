@@ -172,7 +172,7 @@ class ThreadActionsTest extends TestCase
         $this->assertSame([$firstReply->body, $secondReply->body], $replyBodies);
     }
 
-    public function test_新規作成処理で未解決状態かつ解決日時なしでスレッドをDBへ登録できる(): void
+    public function test_新規作成処理で未解決状態かつ解決日時なしでスレッドを_d_bへ登録できる(): void
     {
         // Arrange: 公開中資格と受講生を作成
         $certification = Certification::factory()->create([
@@ -204,7 +204,7 @@ class ThreadActionsTest extends TestCase
         ]);
     }
 
-    public function test_更新処理でスレッドのタイトルと本文をDB上で更新できる(): void
+    public function test_更新処理でスレッドのタイトルと本文を_d_b上で更新できる(): void
     {
         // Arrange: 公開中資格、投稿者、既存スレッドを作成
         $certification = Certification::factory()->create([
@@ -238,7 +238,7 @@ class ThreadActionsTest extends TestCase
         ]);
     }
 
-    public function test_回答があるスレッドを削除しようとするとエラーになりDBから削除されない(): void
+    public function test_回答があるスレッドを削除しようとするとエラーになり_d_bから削除されない(): void
     {
         // Arrange: 公開中資格、投稿者、回答付きスレッドを作成
         $certification = Certification::factory()->create([
@@ -270,7 +270,7 @@ class ThreadActionsTest extends TestCase
         }
     }
 
-    public function test_回答が0件のスレッドをDBから物理削除できる(): void
+    public function test_回答が0件のスレッドを_d_bから物理削除できる(): void
     {
         // Arrange: 公開中資格、投稿者、回答0件のスレッドを作成
         $certification = Certification::factory()->create([
@@ -294,7 +294,7 @@ class ThreadActionsTest extends TestCase
         $this->assertDatabaseMissing('qa_threads', ['id' => $thread->id]);
     }
 
-    public function test_スレッドを解決済みにすると解決状態になり解決日時がDBに記録される(): void
+    public function test_スレッドを解決済みにすると解決状態になり解決日時が_d_bに記録される(): void
     {
         // Arrange: 公開中資格、投稿者、未解決スレッドを作成
         $certification = Certification::factory()->create([
@@ -323,7 +323,7 @@ class ThreadActionsTest extends TestCase
         $this->assertNotNull($updated->resolved_at);
     }
 
-    public function test_解決済みスレッドを未解決に戻すと未解決状態になり解決日時がDBから消える(): void
+    public function test_解決済みスレッドを未解決に戻すと未解決状態になり解決日時が_d_bから消える(): void
     {
         // Arrange: 公開中資格、投稿者、解決済みスレッドを作成
         $certification = Certification::factory()->create([
@@ -423,7 +423,7 @@ class ThreadActionsTest extends TestCase
         $this->assertSame('管理者詳細の回答', $fetchedThread->replies->first()->body);
     }
 
-    public function test_管理者がスレッドを削除すると紐づく回答もDBからまとめて物理削除される(): void
+    public function test_管理者がスレッドを削除すると紐づく回答も_d_bからまとめて物理削除される(): void
     {
         // Arrange: 公開中資格、投稿者、スレッド、複数の紐づく回答を作成
         $certification = Certification::factory()->create([

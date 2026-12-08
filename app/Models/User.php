@@ -17,8 +17,9 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use App\Models\QaReply;  // 20261128 追加　MN
-use App\Models\QaThread;  // 20261128 追加　MN
+
+// 20261128 追加　MN
+// 20261128 追加　MN
 
 /**
  * プラン受講中のユーザーを表す Model。
@@ -297,7 +298,7 @@ class User extends Authenticatable
      */
     public function receivesBroadcastNotificationsOn(): string
     {
-        return 'notifications.' . $this->id;
+        return 'notifications.'.$this->id;
     }
 
     /**

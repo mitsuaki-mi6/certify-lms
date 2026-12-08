@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\Collection;
  *     certification_id?: string|null,
  *     status?: string|null,
  * }  $filters
+ *
  * @return array{
  *     threads: LengthAwarePaginator<int, QaThread>,
  *     certifications: Collection<int, Certification>,
@@ -36,6 +37,7 @@ final class AdminIndexAction
      *     certification_id?: string|null,
      *     status?: string|null,
      * }  $filters
+     *
      * @return array<string, mixed>
      */
     public function __invoke(array $filters = []): array

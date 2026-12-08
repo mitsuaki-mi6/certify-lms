@@ -315,7 +315,7 @@ class CrudTest extends TestCase
         $this->assertSame('更新後本文', $thread->body);
     }
 
-    public function test_投稿者本人がスレッド更新時に資格IDを変更しようとしても変更されない(): void
+    public function test_投稿者本人がスレッド更新時に資格_i_dを変更しようとしても変更されない(): void
     {
         // Arrange: 2つの公開中資格、投稿者本人、元資格のスレッドを作成
         $originalCertification = Certification::factory()->create([
@@ -409,7 +409,7 @@ class CrudTest extends TestCase
         $this->assertNotNull($thread->resolved_at);
     }
 
-    public function test_投稿者本人がスレッドを未解決に戻すとresolved_atがNULLになる(): void
+    public function test_投稿者本人がスレッドを未解決に戻すとresolved_atが_nul_lになる(): void
     {
         // Arrange: 公開中資格、投稿者本人、解決済みスレッドを作成
         $certification = Certification::factory()->create([

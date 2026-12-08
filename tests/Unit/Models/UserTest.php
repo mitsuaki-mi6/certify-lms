@@ -12,9 +12,9 @@ use App\Models\CertificationCoachAssignment;
 use App\Models\Enrollment;
 use App\Models\Invitation;
 use App\Models\Plan;
-use App\Models\User;
-use App\Models\QaReply;  //  20261206 追記　MN
+use App\Models\QaReply;
 use App\Models\QaThread;  //  20261206 追記　MN
+use App\Models\User;  //  20261206 追記　MN
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Hash;
@@ -272,7 +272,7 @@ class UserTest extends TestCase
     }
 
     //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
-    public function test_ユーザーが投稿したQaThread一覧が取得できる(): void
+    public function test_ユーザーが投稿した_qa_thread一覧が取得できる(): void
     {
         // Arrange
         $user = User::factory()->student()->create();
@@ -303,7 +303,7 @@ class UserTest extends TestCase
     }
 
     //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
-    public function test_ユーザーが投稿したQaReply一覧が取得できる(): void
+    public function test_ユーザーが投稿した_qa_reply一覧が取得できる(): void
     {
         // Arrange
         $user = User::factory()->student()->create();
@@ -337,7 +337,7 @@ class UserTest extends TestCase
     }
 
     //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
-    public function test_QaThread投稿がないユーザーの場合は空のコレクションが返る(): void
+    public function test_qa_thread投稿がないユーザーの場合は空のコレクションが返る(): void
     {
         // Arrange
         $user = User::factory()->student()->create();
@@ -351,7 +351,7 @@ class UserTest extends TestCase
     }
 
     //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
-    public function test_QaReply投稿がないユーザーの場合は空のコレクションが返る(): void
+    public function test_qa_reply投稿がないユーザーの場合は空のコレクションが返る(): void
     {
         // Arrange
         $user = User::factory()->student()->create();

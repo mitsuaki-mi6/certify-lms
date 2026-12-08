@@ -15,8 +15,8 @@ use App\UseCases\QaThread\IndexAction;
 use App\UseCases\QaThread\ResolveAction;
 use App\UseCases\QaThread\ShowAction;
 use App\UseCases\QaThread\StoreAction;
-use App\UseCases\QaThread\UpdateAction;
 use App\UseCases\QaThread\UnresolveAction;
+use App\UseCases\QaThread\UpdateAction;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\View\View;
 

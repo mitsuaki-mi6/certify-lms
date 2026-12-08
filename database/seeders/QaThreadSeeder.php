@@ -33,7 +33,6 @@ use Illuminate\Support\Collection;
  *
  * 依存順序: UserSeeder → CertificationSeeder → EnrollmentSeeder → 本 Seeder（→ QaReplySeeder）。
  */
-
 final class QaThreadSeeder extends Seeder
 {
     public function run(): void

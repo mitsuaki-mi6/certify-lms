@@ -414,7 +414,7 @@ class IndexTest extends TestCase
         $response->assertDontSee('対象外スレッド');
     }
 
-    public function test_資格ID（公開中資格）での絞り込みができる(): void
+    public function test_資格_i_d（公開中資格）での絞り込みができる(): void
     {
         // Arrange
         // 公開中資格を2つ作成（絞り込み対象と対象外）

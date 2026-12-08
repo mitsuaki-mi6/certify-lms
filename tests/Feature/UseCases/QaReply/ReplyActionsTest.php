@@ -27,7 +27,7 @@ class ReplyActionsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_スレッドに紐づく回答をDBへ登録できる(): void
+    public function test_スレッドに紐づく回答を_d_bへ登録できる(): void
     {
         // Arrange: 公開中資格、投稿者、スレッドを作成
         $certification = Certification::factory()->create([
@@ -62,7 +62,7 @@ class ReplyActionsTest extends TestCase
         ]);
     }
 
-    public function test_既存の回答本文をDB上で更新できる(): void
+    public function test_既存の回答本文を_d_b上で更新できる(): void
     {
         // Arrange: 公開中資格、投稿者、スレッド、既存回答を作成
         $certification = Certification::factory()->create([
@@ -98,7 +98,7 @@ class ReplyActionsTest extends TestCase
         ]);
     }
 
-    public function test_指定された回答をDBから物理削除できる(): void
+    public function test_指定された回答を_d_bから物理削除できる(): void
     {
         // Arrange: 公開中資格、投稿者、スレッド、回答を作成
         $certification = Certification::factory()->create([
@@ -130,7 +130,7 @@ class ReplyActionsTest extends TestCase
         ]);
     }
 
-    public function test_管理者が任意の回答をDBから物理削除できる(): void
+    public function test_管理者が任意の回答を_d_bから物理削除できる(): void
     {
         // Arrange: 公開中資格、投稿者、スレッド、回答を作成
         $certification = Certification::factory()->create([

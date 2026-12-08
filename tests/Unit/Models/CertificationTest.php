@@ -12,8 +12,8 @@ use App\Models\CertificationCoachAssignment;
 use App\Models\Enrollment;
 use App\Models\MockExam;
 use App\Models\Part;
-use App\Models\User;
-use App\Models\QaThread;  //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
+use App\Models\QaThread;
+use App\Models\User;  //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -133,7 +133,7 @@ class CertificationTest extends TestCase
     }
 
     //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
-    public function test_資格に紐づくQaThread一覧が取得できる(): void
+    public function test_資格に紐づく_qa_thread一覧が取得できる(): void
     {
         // Arrange
         $certification = Certification::factory()->create();
@@ -164,7 +164,7 @@ class CertificationTest extends TestCase
     }
 
     //  S-B-01 質問掲示板機能開発に伴い追記 20261206  MN
-    public function test_紐づくQaThreadがない資格の場合は空のコレクションが返る(): void
+    public function test_紐づく_qa_threadがない資格の場合は空のコレクションが返る(): void
     {
         // Arrange
         $certification = Certification::factory()->create();

@@ -23,7 +23,7 @@ class StoreRequestTest extends TestCase
     public function test_有効な入力値でバリデーションを通過する(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開中資格を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Published->value,
@@ -50,7 +50,7 @@ class StoreRequestTest extends TestCase
     public function test_titleが200文字ちょうどで通過する(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開中資格を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Published->value,
@@ -77,7 +77,7 @@ class StoreRequestTest extends TestCase
     public function test_bodyが5000文字ちょうどで通過する(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開中資格を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Published->value,
@@ -104,7 +104,7 @@ class StoreRequestTest extends TestCase
     public function test_データ（資格選択、タイトル、質問本文）未入力でエラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
 
         // 入力データ無し
         $data = [];
@@ -133,10 +133,10 @@ class StoreRequestTest extends TestCase
         );
     }
 
-    public function test_certification_idがULID不正の場合エラーになる(): void
+    public function test_certification_idが_uli_d不正の場合エラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 資格IDに不正なULIDを指定
         $data = [
             'certification_id' => 'invalid-ulid',
@@ -163,7 +163,7 @@ class StoreRequestTest extends TestCase
     public function test_certification_idが存在しない場合エラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
 
         // 存在しない資格ID（有効なULID形式だがDBに存在しない値）を指定
         $data = [
@@ -191,7 +191,7 @@ class StoreRequestTest extends TestCase
     public function test_certification_idが非公開資格の場合エラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開停止中資格(下書き)を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Draft,
@@ -222,7 +222,7 @@ class StoreRequestTest extends TestCase
     public function test_titleが201文字でエラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開中資格を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Published->value,
@@ -253,7 +253,7 @@ class StoreRequestTest extends TestCase
     public function test_bodyが5001文字でエラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開中資格を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Published->value,
@@ -284,7 +284,7 @@ class StoreRequestTest extends TestCase
     public function test_titleが半角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開中資格を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Published->value,
@@ -315,7 +315,7 @@ class StoreRequestTest extends TestCase
     public function test_titleが全角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開中資格を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Published->value,
@@ -346,7 +346,7 @@ class StoreRequestTest extends TestCase
     public function test_bodyが半角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開中資格を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Published->value,
@@ -377,7 +377,7 @@ class StoreRequestTest extends TestCase
     public function test_bodyが全角スペースのみの場合エラーになる(): void
     {
         // Arrange
-        $request = new StoreRequest();
+        $request = new StoreRequest;
         // 公開中資格を作成
         $certification = Certification::factory()->create([
             'status' => CertificationStatus::Published->value,

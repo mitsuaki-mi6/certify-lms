@@ -38,7 +38,7 @@ final class QaReplySeeder extends Seeder
         $student = User::query()->where('email', 'student@certify-lms.test')->first();
 
         $baseQuery = QaThread::query()
-            ->when($student !== null, fn($q) => $q->where('user_id', $student->id))
+            ->when($student !== null, fn ($q) => $q->where('user_id', $student->id))
             ->orderBy('created_at')
             ->orderBy('id');
 
@@ -136,7 +136,7 @@ final class QaReplySeeder extends Seeder
                 $roleLabel = 'コーチ花子';
             } else {
                 $author = $students[$i % $students->count()];
-                $roleLabel = '受講生（' . $author->name . '）';
+                $roleLabel = '受講生（'.$author->name.'）';
             }
 
             QaReply::query()->create([

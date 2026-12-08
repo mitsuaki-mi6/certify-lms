@@ -46,7 +46,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答作成可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canCreate = $policy->create($student, $thread);
 
         // Assert
@@ -93,7 +93,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答作成可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canCreate = $policy->create($coach, $thread);
 
         // Assert
@@ -128,7 +128,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答作成可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canCreate = $policy->create($coach, $thread);
 
         // Assert
@@ -162,7 +162,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答作成可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canCreate = $policy->create($admin, $thread);
 
         // Assert
@@ -198,7 +198,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答作成可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canCreate = $policy->create($withdrawnStudent, $thread);
 
         // Assert
@@ -228,7 +228,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答作成可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canCreate = $policy->create($student, $thread);
 
         // Assert
@@ -263,7 +263,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答更新可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canUpdate = $policy->update($student, $reply);
 
         // Assert
@@ -298,7 +298,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答削除可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canDelete = $policy->delete($student, $reply);
 
         // Assert
@@ -333,7 +333,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答更新可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canUpdate = $policy->update($student, $reply);
 
         // Assert
@@ -368,7 +368,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答削除可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canDelete = $policy->delete($student, $reply);
 
         // Assert
@@ -408,7 +408,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答更新可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canUpdate = $policy->update($otherStudent, $reply);
 
         // Assert
@@ -448,7 +448,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答削除可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canDelete = $policy->delete($otherStudent, $reply);
 
         // Assert
@@ -487,7 +487,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答更新可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canUpdate = $policy->update($admin, $reply);
 
         // Assert
@@ -526,7 +526,7 @@ class QaReplyPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して回答削除可否を判定
-        $policy = new QaReplyPolicy();
+        $policy = new QaReplyPolicy;
         $canDelete = $policy->delete($admin, $reply);
 
         // Assert

@@ -46,7 +46,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成してスレッド一覧・詳細の閲覧可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canViewAny = $policy->viewAny($student, $certification);
         $canView = $policy->view($student, $thread);
 
@@ -95,7 +95,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成してスレッド一覧・詳細の閲覧可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canViewAny = $policy->viewAny($coach, $certification);
         $canView = $policy->view($coach, $thread);
 
@@ -134,7 +134,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成してスレッド一覧・詳細の閲覧可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canViewAny = $policy->viewAny($coach, $certification);
         $canView = $policy->view($coach, $thread);
 
@@ -171,7 +171,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成してスレッド一覧・詳細の閲覧可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canViewAny = $policy->viewAny($admin, $certification);
         $canView = $policy->view($admin, $thread);
 
@@ -208,7 +208,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成してスレッド一覧・詳細の閲覧可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canViewAny = $policy->viewAny($withdrawnStudent, $certification);
         $canView = $policy->view($withdrawnStudent, $thread);
 
@@ -233,7 +233,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して質問スレッド作成可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canCreate = $policy->create($student, $certification);
 
         // Assert
@@ -265,7 +265,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して質問スレッド作成可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canCreate1 = $policy->create($admin, $certification);
         $canCreate2 = $policy->create($coach, $certification);
         $canCreate3 = $policy->create($withdrawnStudent, $certification);
@@ -307,7 +307,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成してスレッド一覧・詳細の閲覧可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canViewAny = $policy->viewAny($student);
         $canView = $policy->view($student, $thread);
         // ポリシーを生成して質問スレッド作成可否を判定
@@ -354,7 +354,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // 質問スレッド更新可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canUpdate = $policy->update($student, $thread);
 
         // Assert
@@ -389,7 +389,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // 質問スレッド更新可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canUpdate = $policy->update($otherStudent, $thread);
 
         // Assert
@@ -419,7 +419,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して質問スレッド解決切替可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canResolve = $policy->resolve($student, $thread);
 
         // Assert
@@ -450,7 +450,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して質問スレッド未解決切替可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canUnresolve = $policy->unresolve($student, $resolvedThread);
 
         // Assert
@@ -492,7 +492,7 @@ class QaThreadPolicyTest extends TestCase
         ]);
 
         // Act
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         // ポリシーを生成して質問スレッド解決切替可否を判定
         $canResolve = $policy->resolve($otherStudent, $thread);
         $canUnresolve = $policy->unresolve($otherStudent, $resolvedThread);
@@ -524,7 +524,7 @@ class QaThreadPolicyTest extends TestCase
         ]);
 
         // Act
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         // ポリシーを生成して質問スレッド削除可否を判定
         $canDelete = $policy->delete($student, $thread);
 
@@ -559,7 +559,7 @@ class QaThreadPolicyTest extends TestCase
         ]);
 
         // Act
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         // ポリシーを生成して質問スレッド削除可否を判定
         $canDelete = $policy->delete($otherStudent, $thread);
 
@@ -595,7 +595,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成してスレッド詳細の閲覧可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canView = $policy->view($coach, $thread);
 
         // Assert
@@ -634,7 +634,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成してスレッド一覧・詳細の閲覧可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         // ポリシーを生成して質問スレッド更新可否を判定
         $canUpdate = $policy->update($withdrawnUser, $thread);
         // ポリシーを生成して質問スレッド削除可否を判定
@@ -677,7 +677,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して質問スレッド削除可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canDelete = $policy->delete($admin, $thread);
 
         // Assert
@@ -711,7 +711,7 @@ class QaThreadPolicyTest extends TestCase
 
         // Act
         // ポリシーを生成して質問スレッド削除可否を判定
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         $canDelete = $policy->delete($admin, $thread);
 
         // Assert
@@ -752,7 +752,7 @@ class QaThreadPolicyTest extends TestCase
         ]);
 
         // Act
-        $policy = new QaThreadPolicy();
+        $policy = new QaThreadPolicy;
         // ポリシーを生成して質問スレッド更新可否を判定
         $canUpdate = $policy->update($admin, $thread);
         // ポリシーを生成して質問スレッド解決切替可否を判定
