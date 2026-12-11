@@ -19,7 +19,7 @@ class MeetingPackPolicy
     private function isActiveAdmin(User $user): bool
     {
         return $user->status === UserStatus::InProgress
-            && $user->hasRole(UserRole::Admin);
+            && $user->role === UserRole::Admin;
     }
 
     // 管理者 面談パック一覧表示
