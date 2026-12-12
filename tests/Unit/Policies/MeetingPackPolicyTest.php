@@ -236,7 +236,7 @@ class MeetingPackPolicyTest extends TestCase
         $this->assertTrue($canDeleteArchived);
     }
 
-    public function test_管理者が公開中の削除を拒否される(): void
+    public function test_管理者が公開中でもポリシー上は削除が許可される(): void
     {
         // Arrange
         $admin = User::factory()->create([
@@ -260,8 +260,8 @@ class MeetingPackPolicyTest extends TestCase
         $policy = new MeetingPackPolicy;
         $canDeletePublished = $policy->delete($admin, $publishedPack);
 
-        // Assert
-        $this->assertFalse($canDeletePublished);
+        // Assert（公開中不可の制御は Action 側で行うためポリシー自体は true）
+        $this->assertTrue($canDeletePublished);
     }
 
     public function test_管理者のステータスが受講中でない場合に全操作を拒否される(): void
