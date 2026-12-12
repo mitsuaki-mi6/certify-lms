@@ -9,6 +9,7 @@ use App\Http\Controllers\MeetingPackAdminController;
 use App\Models\MeetingPack;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 
 /**
  * 管理者向けの面談パック一覧リクエスト。keyword / status の検証と viewAny 認可を行う。
@@ -40,7 +41,7 @@ class IndexRequest extends FormRequest
     {
         return [
             'keyword.max' => 'キーワードは100文字以内で入力してください',
-            'status.enum' => '正しいステータスを選択してください',
+            'status.'.Enum::class => '正しいステータスを選択してください',
         ];
     }
 }

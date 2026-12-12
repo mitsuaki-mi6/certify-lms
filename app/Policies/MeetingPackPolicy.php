@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
-use App\Enums\MeetingPackStatus;
 use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Models\MeetingPack;
@@ -46,14 +45,10 @@ class MeetingPackPolicy
         return $this->isActiveAdmin($user);
     }
 
-    // 管理者 面談パック削除（公開中は削除不可）
+    // 管理者 面談パック削除（公開中は Action 側で弾き 409 を返す）
     public function delete(User $user, MeetingPack $meetingPack): bool
     {
-        if (! $this->isActiveAdmin($user)) {
-            return false;
-        }
-
-        return $meetingPack->status !== MeetingPackStatus::Published;
+        return $this->isActiveAdmin($user);
     }
 
     // 管理者 面談パック公開処理
