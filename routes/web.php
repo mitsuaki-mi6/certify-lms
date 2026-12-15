@@ -25,6 +25,7 @@ use App\Http\Controllers\MockExamQuestionController;
 use App\Http\Controllers\MockExamSessionController;
 use App\Http\Controllers\MockExamSessionMonitorController;
 use App\Http\Controllers\PartController;
+use App\Http\Controllers\PlanController;
 use App\Http\Controllers\QaReplyController;
 use App\Http\Controllers\QaThreadAdminController;
 use App\Http\Controllers\QaThreadController;
@@ -41,10 +42,10 @@ use App\Http\Controllers\SectionQuizController;
 use App\Http\Controllers\SectionQuizResultController;
 use App\Http\Controllers\Settings\AvailabilityController as SettingsAvailabilityController;
 use App\Http\Controllers\Settings\SettingsDefaultEnrollmentController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\WeakDrillController;  // 20261130 追加  MN
+use App\Http\Controllers\UserController;  // 20261130 追加  MN
+use App\Http\Controllers\WeakDrillController; // 20261130 追加  MN
 use App\Http\Controllers\WeakDrillResultController; // 20261130 追加  MN
-use Illuminate\Support\Facades\Route; // 20261130 追加  MN
+use Illuminate\Support\Facades\Route;  // 20261215 追加  MN
 
 Route::get('/', function () {
     return auth()->check()
@@ -196,11 +197,23 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::post('enrollments/{enrollment}/fail', [EnrollmentManagementController::class, 'fail'])
         ->name('admin.enrollments.fail');
 
-    // 質問掲示板(管理者横断閲覧・削除)
-    Route::get('qa-board', [QaThreadAdminController::class, 'index'])->name('admin.qa-board.index');  //  20261202 追加 MN
-    Route::get('qa-board/{thread}', [QaThreadAdminController::class, 'show'])->name('admin.qa-board.show');  //  20261202 追加 MN
-    Route::delete('qa-board/{thread}', [QaThreadAdminController::class, 'destroy'])->name('admin.qa-board.destroy');  //  20261202 追加 MN
-    Route::delete('qa-board/{thread}/replies/{reply}', [QaThreadAdminController::class, 'destroyReply'])->name('admin.qa-board.replies.destroy');  //  20261202 追加 MN
+    // 質問掲示板(管理者横断閲覧・削除)  //  20261202 追加 MN
+    Route::get('qa-board', [QaThreadAdminController::class, 'index'])->name('admin.qa-board.index');
+    Route::get('qa-board/{thread}', [QaThreadAdminController::class, 'show'])->name('admin.qa-board.show');
+    Route::delete('qa-board/{thread}', [QaThreadAdminController::class, 'destroy'])->name('admin.qa-board.destroy');
+    Route::delete('qa-board/{thread}/replies/{reply}', [QaThreadAdminController::class, 'destroyReply'])->name('admin.qa-board.replies.destroy');
+
+    // プランマスタ管理  20261215 追加 MN
+    Route::get('plans', [PlanController::class, 'index'])->name('admin.plans.index');
+    Route::get('plans/create', [PlanController::class, 'create'])->name('admin.plans.create');
+    Route::post('plans', [PlanController::class, 'store'])->name('admin.plans.store');
+    Route::get('plans/{plan}', [PlanController::class, 'show'])->name('admin.plans.show');
+    Route::get('plans/{plan}/edit', [PlanController::class, 'edit'])->name('admin.plans.edit');
+    Route::put('plans/{plan}', [PlanController::class, 'update'])->name('admin.plans.update');
+    Route::delete('plans/{plan}', [PlanController::class, 'destroy'])->name('admin.plans.destroy');
+    Route::post('plans/{plan}/publish', [PlanController::class, 'publish'])->name('admin.plans.publish');
+    Route::post('plans/{plan}/archive', [PlanController::class, 'archive'])->name('admin.plans.archive');
+    Route::post('plans/{plan}/unarchive', [PlanController::class, 'unarchive'])->name('admin.plans.unarchive');
 });
 
 // ============================================================
