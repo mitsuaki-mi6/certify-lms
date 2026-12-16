@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
+use App\Enums\PlanStatus;
 use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Models\Plan;
@@ -50,8 +51,7 @@ class PlanPolicy
             return false;
         }
 
-        // 暫定判定（削除可否・関連レコード制約はコーチ確認およびアクション側とあわせて調整）
-        if ($plan->status !== 'draft') {
+        if ($plan->status !== PlanStatus::Draft) {
             return false;
         }
 
