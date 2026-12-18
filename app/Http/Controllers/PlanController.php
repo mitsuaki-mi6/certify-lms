@@ -103,8 +103,13 @@ final class PlanController extends Controller
 
         try {
             $action($plan);
-        } catch (DomainException) {
-            abort(409, '下書き状態のプランのみ削除できます。先に下書きに戻すか、アーカイブを利用してください。');
+        } catch (DomainException $e) {
+            $message = match ($e->getMessage()) {
+                'has_users' => 'このプランは受講者が紐づいているため削除できません。',
+                default => '下書き状態のプランのみ削除できます。先に下書きに戻すか、アーカイブを利用してください。',
+            };
+
+            abort(409, $message);
         }
 
         return redirect()

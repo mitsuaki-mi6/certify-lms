@@ -28,13 +28,17 @@ final class DestroyAction
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // 下書き以外、または受講者・利用履歴が紐づく場合は削除を拒否
+            // 下書き以外、または利用履歴が紐づく場合は削除を拒否
             if (
                 $locked->status !== PlanStatus::Draft
-                || $locked->users()->exists()
                 || $locked->userPlanLogs()->exists()
             ) {
                 throw new DomainException;
+            }
+
+            // 受講者が紐づく場合は削除を拒否
+            if ($locked->users()->exists()) {
+                throw new DomainException('has_users');
             }
 
             // 条件を満たす場合のみ物理削除を実行
