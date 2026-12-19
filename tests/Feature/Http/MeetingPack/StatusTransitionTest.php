@@ -20,7 +20,7 @@ class StatusTransitionTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_未認証ユーザーが状態遷移でログイン画面へリダイレクトされ_d_bが更新されない(): void
+    public function test_未認証ユーザーが状態遷移でログイン画面へリダイレクトされdbが更新されない(): void
     {
         // Arrange: 初期状態の面談パックを作成
         $plan = MeetingPack::factory()->create([
@@ -46,7 +46,7 @@ class StatusTransitionTest extends TestCase
         ]);
     }
 
-    public function test_受講生・コーチが状態遷移で403になり_d_bが更新されない(): void
+    public function test_受講生・コーチが状態遷移で403になりdbが更新されない(): void
     {
         // Arrange: 受講生・コーチと初期状態の面談パックを作成
         $student = User::factory()->create([
@@ -246,7 +246,7 @@ class StatusTransitionTest extends TestCase
         ]);
     }
 
-    public function test_存在しない_i_d指定時に404が返る(): void
+    public function test_存在しないid指定時に404が返る(): void
     {
         // Arrange: 管理者ユーザーと存在しないIDを用意
         $admin = User::factory()->create([
