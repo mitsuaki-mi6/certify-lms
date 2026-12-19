@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\UseCases\Plan;
 
 use App\Enums\PlanStatus;
+use App\Enums\UserStatus;
 use App\Models\Plan;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
@@ -44,10 +45,14 @@ final class IndexAction
         $keyword = isset($filters['keyword']) ? (string) $filters['keyword'] : '';
         $status = isset($filters['status']) ? (string) $filters['status'] : '';
 
-        // 一覧表示で参照する受講者数（対象プランに紐づく全ユーザー数）や関連情報を取得
+        // 一覧表示で参照する受講者数（退会済みユーザーを除外した対象プラン紐づきユーザー数）や関連情報を取得
         $query = Plan::query()
             ->with(['createdBy', 'updatedBy'])
-            ->withCount('users');
+            ->withCount([
+                'users' => static function ($q): void {
+                    $q->where('status', '!=', UserStatus::Withdrawn->value);
+                },
+            ]);
 
         // プラン名による部分一致検索
         if ($keyword !== '') {

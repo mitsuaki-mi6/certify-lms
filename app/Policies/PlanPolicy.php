@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace App\Policies;
 
-use App\Enums\PlanStatus;
 use App\Enums\UserRole;
 use App\Enums\UserStatus;
 use App\Models\Plan;
@@ -44,21 +43,11 @@ class PlanPolicy
             && $auth->role === UserRole::Admin;
     }
 
-    // プラン削除
+    // プラン削除（業務ルールによる可否・409判定は DestroyAction 側で行う）
     public function delete(User $auth, Plan $plan): bool
     {
-        if ($auth->status !== UserStatus::InProgress || $auth->role !== UserRole::Admin) {
-            return false;
-        }
-
-        if ($plan->status !== PlanStatus::Draft) {
-            return false;
-        }
-
-        $hasUsers = $plan->users()->exists();
-        $hasLogs = $plan->userPlanLogs()->exists();
-
-        return ! $hasUsers && ! $hasLogs;
+        return $auth->status === UserStatus::InProgress
+            && $auth->role === UserRole::Admin;
     }
 
     // プラン公開
