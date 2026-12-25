@@ -18,9 +18,6 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-// 20261128 追加　MN
-// 20261128 追加　MN
-
 /**
  * プラン受講中のユーザーを表す Model。
  *
