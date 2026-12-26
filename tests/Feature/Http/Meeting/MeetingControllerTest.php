@@ -11,9 +11,13 @@ use App\Models\CoachAvailability;
 use App\Models\Enrollment;
 use App\Models\Meeting;
 use App\Models\User;
+use App\Notifications\MeetingCanceledNotification;
+use App\Notifications\MeetingReservedNotification;
 use Carbon\Carbon;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Str;
+use Illuminate\Foundation\Testing\RefreshDatabase; // 20261226 追加 MN
+use Illuminate\Support\Facades\Mail; // 20261226 追加 MN
+use Illuminate\Support\Facades\Notification; // 20261226 追加 MN
+use Illuminate\Support\Str; // 20261226 追加 MN
 use Tests\TestCase;
 
 class MeetingControllerTest extends TestCase
@@ -315,5 +319,73 @@ class MeetingControllerTest extends TestCase
             'type' => MeetingQuotaTransactionType::Refunded->value,
             'amount' => 1,
         ]);
+    }
+
+    public function test_予約確定時に担当コーチへ通知とメールが発火する(): void // 20261226 追加 MN
+    {
+        // Arrange: 通知・メール Fake と予約可能コンテキストを作成
+        Notification::fake();
+        Mail::fake();
+
+        $student = User::factory()->student()->inProgress()->create(['max_meetings' => 3]);
+        $admin = User::factory()->admin()->create();
+        $coach = User::factory()->coach()->inProgress()->create([
+            'meeting_url' => 'https://meet.example.com/coach-room',
+        ]);
+        $certification = Certification::factory()->published()->create();
+        $this->attachCoach($certification, $coach, $admin);
+        CoachAvailability::factory()->forCoach($coach)->onDay(1)->timeRange('09:00:00', '18:00:00')->create();
+        $enrollment = Enrollment::factory()->for($student, 'user')->for($certification)->learning()->create();
+        $scheduledAt = now()->startOfDay()->next(Carbon::MONDAY)->setTime(10, 0);
+
+        // Act: 受講生が面談を予約
+        $response = $this->actingAs($student)->post(route('meetings.store', $enrollment), [
+            'scheduled_at' => $scheduledAt->format('Y-m-d\TH:i:s'),
+            'topic' => '相談したい',
+        ]);
+
+        // Assert: 担当コーチのみに database/mail 通知され、受講生本人には未送信であること
+        $response->assertRedirect();
+        Notification::assertSentTo(
+            $coach,
+            MeetingReservedNotification::class,
+            function (MeetingReservedNotification $notification, array $channels) use ($coach): bool {
+                $data = $notification->toArray($coach);
+
+                return $channels === ['database', 'mail']
+                    && ($data['notification_type'] ?? null) === 'meeting_reserved';
+            }
+        );
+        Notification::assertNotSentTo($student, MeetingReservedNotification::class);
+    }
+
+    public function test_キャンセル時に相手方へ通知とメールが発火する(): void // 20261226 追加 MN
+    {
+        // Arrange: 通知・メール Fake と予約済み面談を作成
+        Notification::fake();
+        Mail::fake();
+
+        $student = User::factory()->student()->inProgress()->create(['max_meetings' => 5]);
+        $coach = User::factory()->coach()->inProgress()->create();
+        $meeting = Meeting::factory()->reserved()->forCoach($coach)->forStudent($student)->create([
+            'scheduled_at' => now()->addDays(3)->startOfHour(),
+        ]);
+
+        // Act: 受講生が面談をキャンセル
+        $response = $this->actingAs($student)->post(route('meetings.cancel', $meeting));
+
+        // Assert: コーチのみに database/mail 通知され、操作した受講生本人には未送信であること
+        $response->assertRedirect();
+        Notification::assertSentTo(
+            $coach,
+            MeetingCanceledNotification::class,
+            function (MeetingCanceledNotification $notification, array $channels) use ($coach): bool {
+                $data = $notification->toArray($coach);
+
+                return $channels === ['database', 'mail']
+                    && ($data['notification_type'] ?? null) === 'meeting_canceled';
+            }
+        );
+        Notification::assertNotSentTo($student, MeetingCanceledNotification::class);
     }
 }

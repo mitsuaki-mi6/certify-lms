@@ -20,9 +20,12 @@ use App\Models\Enrollment;
 use App\Models\Meeting;
 use App\Models\MeetingMemo;
 use App\Models\User;
+use App\Notifications\MeetingCanceledNotification; // 20261225 MN 追記
+use App\Notifications\MeetingReservedNotification; // 20261225 MN 追記
 use App\Services\CoachMeetingLoadService;
 use App\Services\MeetingAvailabilityService;
 use App\Services\MeetingQuotaService;
+use App\Services\NotificationEligibilityService; // 20261225 MN 追記
 use App\UseCases\MeetingQuota\ConsumeQuotaAction;
 use App\UseCases\MeetingQuota\RefundQuotaAction;
 use Carbon\Carbon;
@@ -81,8 +84,8 @@ class MeetingController extends Controller
         $query = Meeting::query()
             ->with(['enrollment.certification', 'student'])
             ->forCoach($request->user())
-            ->when($studentId, fn($q, $id) => $q->where('student_id', $id))
-            ->when($enrollmentId, fn($q, $id) => $q->where('enrollment_id', $id));
+            ->when($studentId, fn ($q, $id) => $q->where('student_id', $id))
+            ->when($enrollmentId, fn ($q, $id) => $q->where('enrollment_id', $id));
 
         // upcoming: 次の面談を一番上に置く (昇順) / past + all: 直近の活動を一番上 (降順)
         $meetings = match ($filter) {
@@ -146,7 +149,7 @@ class MeetingController extends Controller
     {
         $user = auth()->user();
         $enrollments = $user
-                ?->enrollments()
+            ?->enrollments()
             ->whereIn('status', [EnrollmentStatus::Learning->value, EnrollmentStatus::Passed->value])
             ->with('certification')
             ->get();
@@ -167,12 +170,13 @@ class MeetingController extends Controller
         CoachMeetingLoadService $coachLoadService,
         MeetingQuotaService $quotaService,
         ConsumeQuotaAction $consumeAction,
+        NotificationEligibilityService $notificationEligibility, // 通知対象判定 Service を追記  20261225 MN
     ): RedirectResponse {
         $scheduledAt = Carbon::parse($request->validated('scheduled_at'));
         $topic = $request->validated('topic');
         $student = $enrollment->user;
 
-        $meeting = DB::transaction(function () use ($enrollment, $student, $scheduledAt, $topic, $availabilityService, $coachLoadService, $quotaService, $consumeAction, ) {
+        $meeting = DB::transaction(function () use ($enrollment, $student, $scheduledAt, $topic, $availabilityService, $coachLoadService, $quotaService, $consumeAction, $notificationEligibility) {
             if ($quotaService->remaining($student) < 1) {
                 throw new InsufficientMeetingQuotaException;
             }
@@ -204,7 +208,48 @@ class MeetingController extends Controller
             $transaction = ($consumeAction)($student, $meeting->id);
             $meeting->update(['meeting_quota_transaction_id' => $transaction->id]);
 
-            return $meeting->fresh();
+            $freshMeeting = $meeting->fresh();
+
+            // 予約確定後、担当コーチの適格者のみへ通知を配信する  20261226 MN
+            DB::afterCommit(function () use ($freshMeeting, $coach, $notificationEligibility): void {
+                if ($freshMeeting === null) {
+                    return;
+                }
+
+                $recipients = collect([$coach])
+                    ->filter(static fn (mixed $user): bool => $user instanceof User)
+                    ->unique('id')
+                    ->values();
+
+                $eligibleRecipients = $notificationEligibility->filterEligible($recipients);
+
+                if ($eligibleRecipients === []) {
+                    return;
+                }
+
+                $scheduledLabel = $freshMeeting->scheduled_at->format('Y-m-d H:i');
+                $url = route('meetings.show', $freshMeeting);
+
+                $notification = new MeetingReservedNotification(
+                    title: '面談予約が確定しました',
+                    message: "{$scheduledLabel} の面談予約が確定しました。",
+                    url: $url,
+                    bodyPreview: $freshMeeting->topic,
+                    body: $freshMeeting->topic,
+                    meta: [
+                        'meeting_id' => $freshMeeting->id,
+                        'enrollment_id' => $freshMeeting->enrollment_id,
+                        'coach_id' => $freshMeeting->coach_id,
+                        'student_id' => $freshMeeting->student_id,
+                    ],
+                );
+
+                foreach ($eligibleRecipients as $recipient) {
+                    $recipient->notify($notification);
+                }
+            });
+
+            return $freshMeeting;
         });
 
         return redirect()
@@ -219,12 +264,13 @@ class MeetingController extends Controller
     public function cancel(
         Meeting $meeting,
         RefundQuotaAction $refundAction,
+        NotificationEligibilityService $notificationEligibility, // 通知対象判定 Service を追記  20261225 MN
     ): RedirectResponse {
         $this->authorize('cancel', $meeting);
 
         $actor = auth()->user();
 
-        DB::transaction(function () use ($meeting, $actor, $refundAction) { // $refundAction を追加  20291117  MN
+        DB::transaction(function () use ($meeting, $actor, $refundAction, $notificationEligibility) { // $refundAction を追加  20261117  MN
             $locked = Meeting::query()->whereKey($meeting->id)->lockForUpdate()->first();
             if ($locked === null || $locked->status !== MeetingStatus::Reserved) {
                 throw MeetingStatusTransitionException::forCancel();
@@ -242,6 +288,50 @@ class MeetingController extends Controller
                 'canceled_by_user_id' => $actor->id,
                 'canceled_at' => now(),
             ]);
+
+            // キャンセル確定後、操作した本人を除く相手方の適格者のみへ通知を配信する  20261226 MN
+            DB::afterCommit(function () use ($locked, $actor, $notificationEligibility): void {
+                $locked->loadMissing(['coach', 'student']);
+
+                $recipientCandidate = match (true) {
+                    $actor !== null && (string) $locked->coach_id === (string) $actor->id => $locked->student,
+                    $actor !== null && (string) $locked->student_id === (string) $actor->id => $locked->coach,
+                    default => null,
+                };
+
+                $recipients = collect([$recipientCandidate])
+                    ->filter(static fn (mixed $user): bool => $user instanceof User)
+                    ->unique('id')
+                    ->values();
+
+                $eligibleRecipients = $notificationEligibility->filterEligible($recipients);
+
+                if ($eligibleRecipients === []) {
+                    return;
+                }
+
+                $scheduledLabel = $locked->scheduled_at->format('Y-m-d H:i');
+                $url = route('meetings.show', $locked);
+
+                $notification = new MeetingCanceledNotification(
+                    title: '面談予約がキャンセルされました',
+                    message: "{$scheduledLabel} の面談予約がキャンセルされました。",
+                    url: $url,
+                    bodyPreview: $locked->topic,
+                    body: $locked->topic,
+                    meta: [
+                        'meeting_id' => $locked->id,
+                        'enrollment_id' => $locked->enrollment_id,
+                        'coach_id' => $locked->coach_id,
+                        'student_id' => $locked->student_id,
+                        'canceled_by_user_id' => $actor?->id,
+                    ],
+                );
+
+                foreach ($eligibleRecipients as $recipient) {
+                    $recipient->notify($notification);
+                }
+            });
         });
 
         return redirect()
@@ -257,7 +347,7 @@ class MeetingController extends Controller
         $body = $request->validated('body');
 
         DB::transaction(function () use ($meeting, $body) {
-            if (!in_array($meeting->status, [MeetingStatus::Reserved, MeetingStatus::Completed], true)) {
+            if (! in_array($meeting->status, [MeetingStatus::Reserved, MeetingStatus::Completed], true)) {
                 throw MeetingStatusTransitionException::forMemo();
             }
 
@@ -285,7 +375,7 @@ class MeetingController extends Controller
 
         return response()->json([
             'date' => $date->toDateString(),
-            'slots' => $slots->map(fn(array $slot) => [
+            'slots' => $slots->map(fn (array $slot) => [
                 'slot_start' => $slot['slot_start']->toIso8601String(),
                 'slot_end' => $slot['slot_end']->toIso8601String(),
                 'available_coach_count' => $slot['available_coach_count'],
