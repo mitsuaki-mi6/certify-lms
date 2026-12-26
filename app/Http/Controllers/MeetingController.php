@@ -210,13 +210,13 @@ class MeetingController extends Controller
 
             $freshMeeting = $meeting->fresh();
 
-            // 予約確定後、担当コーチ・受講生の適格者へ通知を配信する処理を追加  20261225 MN
-            DB::afterCommit(function () use ($freshMeeting, $coach, $student, $notificationEligibility): void {
+            // 予約確定後、担当コーチの適格者のみへ通知を配信する  20261226 MN
+            DB::afterCommit(function () use ($freshMeeting, $coach, $notificationEligibility): void {
                 if ($freshMeeting === null) {
                     return;
                 }
 
-                $recipients = collect([$coach, $student])
+                $recipients = collect([$coach])
                     ->filter(static fn (mixed $user): bool => $user instanceof User)
                     ->unique('id')
                     ->values();
@@ -289,19 +289,22 @@ class MeetingController extends Controller
                 'canceled_at' => now(),
             ]);
 
-            // キャンセル確定後、実行者以外の当事者へ通知を配信する処理を追加  20261225 MN
+            // キャンセル確定後、操作した本人を除く相手方の適格者のみへ通知を配信する  20261226 MN
             DB::afterCommit(function () use ($locked, $actor, $notificationEligibility): void {
                 $locked->loadMissing(['coach', 'student']);
 
-                $recipients = collect([$locked->coach, $locked->student])
+                $recipientCandidate = match (true) {
+                    $actor !== null && (string) $locked->coach_id === (string) $actor->id => $locked->student,
+                    $actor !== null && (string) $locked->student_id === (string) $actor->id => $locked->coach,
+                    default => null,
+                };
+
+                $recipients = collect([$recipientCandidate])
                     ->filter(static fn (mixed $user): bool => $user instanceof User)
                     ->unique('id')
                     ->values();
 
-                $eligibleRecipients = $notificationEligibility->filterEligible(
-                    $recipients,
-                    $actor?->id,
-                );
+                $eligibleRecipients = $notificationEligibility->filterEligible($recipients);
 
                 if ($eligibleRecipients === []) {
                     return;
