@@ -172,10 +172,20 @@ class Enrollment extends Model
             UserRole::Admin => $query,
             UserRole::Coach => $query->whereHas(
                 'certification.coaches',
-                fn(Builder $q) => $q->where('users.id', $user->id),
+                fn (Builder $q) => $q->where('users.id', $user->id),
             ),  // 割り当てられた担当資格とする処理に修正  20261122  MN
             UserRole::Student => $query->where('user_id', $user->id),
             default => $query->whereRaw('1 = 0'),
         };
+    }
+
+    /**
+     * 受講登録に紐づく個人学習目標一覧。 20261226  追記  MN
+     *
+     * @return HasMany<EnrollmentGoal, $this>
+     */
+    public function goals(): HasMany
+    {
+        return $this->hasMany(EnrollmentGoal::class);
     }
 }
