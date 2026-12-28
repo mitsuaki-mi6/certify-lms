@@ -13,19 +13,20 @@ use App\Http\Controllers\ChatRoomController;
 use App\Http\Controllers\ContentSearchController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EnrollmentController;
+use App\Http\Controllers\EnrollmentGoalController;
 use App\Http\Controllers\EnrollmentManagementController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\LearningHourTargetController;
 use App\Http\Controllers\MeetingController;
-use App\Http\Controllers\MeetingPackController;
-use App\Http\Controllers\MeetingQuotaHistoryController; // 20261208 追加 MN
+use App\Http\Controllers\MeetingPackController; // 20261208 追加 MN
+use App\Http\Controllers\MeetingQuotaHistoryController;
 use App\Http\Controllers\MockExamAnswerController;
 use App\Http\Controllers\MockExamCatalogController;
 use App\Http\Controllers\MockExamController;
 use App\Http\Controllers\MockExamQuestionController;
 use App\Http\Controllers\MockExamSessionController;
-use App\Http\Controllers\MockExamSessionMonitorController;
-use App\Http\Controllers\NotificationController; // 20261225 MN 追記
+use App\Http\Controllers\MockExamSessionMonitorController; // 20261225 MN 追記
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PartController;
 use App\Http\Controllers\PlanController;
 use App\Http\Controllers\QaReplyController;
@@ -43,10 +44,10 @@ use App\Http\Controllers\SectionQuestionController;
 use App\Http\Controllers\SectionQuizController;
 use App\Http\Controllers\SectionQuizResultController;
 use App\Http\Controllers\Settings\AvailabilityController as SettingsAvailabilityController;
-use App\Http\Controllers\Settings\SettingsDefaultEnrollmentController;
-use App\Http\Controllers\UserController;  // 20261130 追加  MN
+use App\Http\Controllers\Settings\SettingsDefaultEnrollmentController;  // 20261130 追加  MN
+use App\Http\Controllers\UserController; // 20261130 追加  MN
 use App\Http\Controllers\WeakDrillController; // 20261130 追加  MN
-use App\Http\Controllers\WeakDrillResultController; // 20261130 追加  MN
+use App\Http\Controllers\WeakDrillResultController; // 20261228 追加  MN
 use Illuminate\Support\Facades\Route;  // 20261215 追加  MN
 
 Route::get('/', function () {
@@ -443,6 +444,25 @@ Route::middleware(['auth', 'role:student', 'active-learning'])->group(function (
         Route::get('meetings/availability', [MeetingController::class, 'fetchAvailability'])->name('meetings.availability');
         Route::post('meetings', [MeetingController::class, 'store'])->name('meetings.store');
     });
+});
+
+// ============================================================
+// 受講生専用ルート — 個人学習目標 20261228  追加  MN
+// ============================================================
+Route::middleware(['auth', 'role:student', 'active-learning'])->group(function () {
+    // 20261228 追加 MN
+    Route::post('enrollments/{enrollment}/goals', [EnrollmentGoalController::class, 'store'])
+        ->name('enrollments.goals.store');
+    Route::get('enrollment-goals/{goal}/edit', [EnrollmentGoalController::class, 'edit'])
+        ->name('enrollment-goals.edit');
+    Route::patch('enrollment-goals/{goal}', [EnrollmentGoalController::class, 'update'])
+        ->name('enrollment-goals.update');
+    Route::delete('enrollment-goals/{goal}', [EnrollmentGoalController::class, 'destroy'])
+        ->name('enrollment-goals.destroy');
+    Route::post('enrollment-goals/{goal}/achieve', [EnrollmentGoalController::class, 'markAchieved'])
+        ->name('enrollment-goals.markAchieved');
+    Route::delete('enrollment-goals/{goal}/achieve', [EnrollmentGoalController::class, 'unmarkAchieved'])
+        ->name('enrollment-goals.unmarkAchieved');
 });
 
 // ============================================================
