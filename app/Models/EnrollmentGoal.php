@@ -46,6 +46,17 @@ class EnrollmentGoal extends Model
         return $this->belongsTo(Enrollment::class);
     }
 
+    protected static function booted(): void
+    {
+        static::addGlobalScope('ordered_for_display', function (Builder $query): void {
+            $query
+                ->orderByRaw('achieved_at IS NOT NULL')
+                ->orderByRaw('target_date IS NULL')
+                ->orderBy('target_date')
+                ->orderByDesc('created_at');
+        });
+    }
+
     /**
      * 達成状態が分かりやすい表示順で並べる scope。
      *
