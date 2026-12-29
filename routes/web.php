@@ -44,10 +44,13 @@ use App\Http\Controllers\SectionQuestionController;
 use App\Http\Controllers\SectionQuizController;
 use App\Http\Controllers\SectionQuizResultController;
 use App\Http\Controllers\Settings\AvailabilityController as SettingsAvailabilityController;
-use App\Http\Controllers\Settings\SettingsDefaultEnrollmentController;  // 20261130 追加  MN
-use App\Http\Controllers\UserController; // 20261130 追加  MN
-use App\Http\Controllers\WeakDrillController; // 20261130 追加  MN
-use App\Http\Controllers\WeakDrillResultController; // 20261228 追加  MN
+use App\Http\Controllers\Settings\AvatarController;  // 20261130 追加  MN
+use App\Http\Controllers\Settings\PasswordController; // 20261130 追加  MN
+use App\Http\Controllers\Settings\ProfileController; // 20261130 追加  MN
+use App\Http\Controllers\Settings\SettingsDefaultEnrollmentController; // 20261228 追加  MN
+use App\Http\Controllers\UserController; // 20261229 追加 MN
+use App\Http\Controllers\WeakDrillController; // 20261229 追加 MN
+use App\Http\Controllers\WeakDrillResultController; // 20261229 追加 MN
 use Illuminate\Support\Facades\Route;  // 20261215 追加  MN
 
 Route::get('/', function () {
@@ -80,6 +83,15 @@ Route::middleware('auth')->group(function () {
     Route::get('enrollments/{enrollment}', [EnrollmentController::class, 'show'])
         ->withTrashed()
         ->name('enrollments.show');
+
+    // 設定・プロフィール（全ロール・修了済受講生共通、auth のみ）  20261229 追加 MN
+    Route::prefix('settings')->name('settings.')->group(function () {
+        Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+        Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+        Route::post('/avatar', [AvatarController::class, 'store'])->name('avatar.store');
+        Route::delete('/avatar', [AvatarController::class, 'destroy'])->name('avatar.destroy');
+        Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
+    });
 });
 
 // ============================================================
