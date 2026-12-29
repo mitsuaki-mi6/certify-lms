@@ -24,6 +24,8 @@ final class StoreAvatarAction
 
     private const DIRECTORY = 'avatars';
 
+    private const PUBLIC_PREFIX = '/storage/';
+
     public function __invoke(User $user, UploadedFile $file): User
     {
         $previousPath = $user->avatar_url;
@@ -38,10 +40,12 @@ final class StoreAvatarAction
             throw new AvatarStorageFailedException;
         }
 
+        $avatarUrl = self::PUBLIC_PREFIX.ltrim($storedPath, '/');
+
         try {
-            DB::transaction(function () use ($user, $storedPath): void {
+            DB::transaction(function () use ($user, $avatarUrl): void {
                 $user->forceFill([
-                    'avatar_url' => $storedPath,
+                    'avatar_url' => $avatarUrl,
                 ])->save();
             });
         } catch (Throwable $e) {
@@ -50,8 +54,13 @@ final class StoreAvatarAction
             throw new AvatarStorageFailedException(previous: $e);
         }
 
-        if (is_string($previousPath) && $previousPath !== '' && $previousPath !== $storedPath) {
-            $this->deleteQuietly($previousPath, $user->id);
+        if (is_string($previousPath) && $previousPath !== '' && $previousPath !== $avatarUrl) {
+            $previousDiskPath = self::toDiskPath($previousPath);
+            $currentDiskPath = self::toDiskPath($storedPath);
+
+            if ($previousDiskPath !== '' && $previousDiskPath !== $currentDiskPath) {
+                $this->deleteQuietly($previousDiskPath, $user->id);
+            }
         }
 
         return $user;
@@ -68,5 +77,16 @@ final class StoreAvatarAction
                 'exception' => $e->getMessage(),
             ]);
         }
+    }
+
+    private static function toDiskPath(string $path): string
+    {
+        $trimmed = ltrim($path, '/');
+
+        if (str_starts_with($trimmed, 'storage/')) {
+            return substr($trimmed, strlen('storage/'));
+        }
+
+        return $trimmed;
     }
 }

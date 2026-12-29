@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\UseCases\Settings;
 
+use App\Enums\UserRole;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 
@@ -35,7 +36,7 @@ final class UpdateProfileAction
                 'bio' => $attributes['bio'] ?? null,
             ];
 
-            if ($user->role === 'coach') {
+            if ($user->role === UserRole::Coach) {
                 $payload['meeting_url'] = $attributes['meeting_url'] ?? null;
             }
 

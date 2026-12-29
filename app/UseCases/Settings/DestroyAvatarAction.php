@@ -30,17 +30,32 @@ final class DestroyAvatarAction
         });
 
         if (is_string($previousPath) && $previousPath !== '') {
-            try {
-                Storage::disk(self::DISK)->delete($previousPath);
-            } catch (Throwable $e) {
-                Log::warning('Failed to delete avatar file on destroy.', [
-                    'user_id' => $user->id,
-                    'path' => $previousPath,
-                    'exception' => $e->getMessage(),
-                ]);
+            $diskPath = self::toDiskPath($previousPath);
+
+            if ($diskPath !== '') {
+                try {
+                    Storage::disk(self::DISK)->delete($diskPath);
+                } catch (Throwable $e) {
+                    Log::warning('Failed to delete avatar file on destroy.', [
+                        'user_id' => $user->id,
+                        'path' => $previousPath,
+                        'exception' => $e->getMessage(),
+                    ]);
+                }
             }
         }
 
         return $user;
+    }
+
+    private static function toDiskPath(string $path): string
+    {
+        $trimmed = ltrim($path, '/');
+
+        if (str_starts_with($trimmed, 'storage/')) {
+            return substr($trimmed, strlen('storage/'));
+        }
+
+        return $trimmed;
     }
 }
