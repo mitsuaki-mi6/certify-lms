@@ -180,12 +180,22 @@ class Enrollment extends Model
     }
 
     /**
-     * 受講登録に紐づく個人学習目標一覧。 20261226  追記  MN
+     * 受講登録に紐づく個人学習目標一覧 20261226  追記  MN
      *
      * @return HasMany<EnrollmentGoal, $this>
      */
     public function goals(): HasMany
     {
         return $this->hasMany(EnrollmentGoal::class);
+    }
+
+    /**
+     * 受講登録に紐づくコーチ・管理者メモ一覧 20261230  追記  MN
+     *
+     * @return HasMany<EnrollmentNote, $this>
+     */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(EnrollmentNote::class);
     }
 }

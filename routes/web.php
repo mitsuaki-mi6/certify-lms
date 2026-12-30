@@ -15,17 +15,18 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EnrollmentController;
 use App\Http\Controllers\EnrollmentGoalController;
 use App\Http\Controllers\EnrollmentManagementController;
+use App\Http\Controllers\EnrollmentNoteController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\LearningHourTargetController;
-use App\Http\Controllers\MeetingController;
-use App\Http\Controllers\MeetingPackController; // 20261208 追加 MN
+use App\Http\Controllers\MeetingController; // 20261208 追加 MN
+use App\Http\Controllers\MeetingPackController;
 use App\Http\Controllers\MeetingQuotaHistoryController;
 use App\Http\Controllers\MockExamAnswerController;
 use App\Http\Controllers\MockExamCatalogController;
 use App\Http\Controllers\MockExamController;
 use App\Http\Controllers\MockExamQuestionController;
-use App\Http\Controllers\MockExamSessionController;
-use App\Http\Controllers\MockExamSessionMonitorController; // 20261225 MN 追記
+use App\Http\Controllers\MockExamSessionController; // 20261225 MN 追記
+use App\Http\Controllers\MockExamSessionMonitorController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PartController;
 use App\Http\Controllers\PlanController;
@@ -43,14 +44,14 @@ use App\Http\Controllers\SectionQuestionAnswerController;
 use App\Http\Controllers\SectionQuestionController;
 use App\Http\Controllers\SectionQuizController;
 use App\Http\Controllers\SectionQuizResultController;
-use App\Http\Controllers\Settings\AvailabilityController as SettingsAvailabilityController;
-use App\Http\Controllers\Settings\AvatarController;  // 20261130 追加  MN
+use App\Http\Controllers\Settings\AvailabilityController as SettingsAvailabilityController;  // 20261130 追加  MN
+use App\Http\Controllers\Settings\AvatarController; // 20261130 追加  MN
 use App\Http\Controllers\Settings\PasswordController; // 20261130 追加  MN
-use App\Http\Controllers\Settings\ProfileController; // 20261130 追加  MN
-use App\Http\Controllers\Settings\SettingsDefaultEnrollmentController; // 20261228 追加  MN
+use App\Http\Controllers\Settings\ProfileController; // 20261228 追加  MN
+use App\Http\Controllers\Settings\SettingsDefaultEnrollmentController; // 20261229 追加 MN
 use App\Http\Controllers\UserController; // 20261229 追加 MN
 use App\Http\Controllers\WeakDrillController; // 20261229 追加 MN
-use App\Http\Controllers\WeakDrillResultController; // 20261229 追加 MN
+use App\Http\Controllers\WeakDrillResultController;  // 20261230 追加  MN
 use Illuminate\Support\Facades\Route;  // 20261215 追加  MN
 
 Route::get('/', function () {
@@ -92,6 +93,16 @@ Route::middleware('auth')->group(function () {
         Route::delete('/avatar', [AvatarController::class, 'destroy'])->name('avatar.destroy');
         Route::put('/password', [PasswordController::class, 'update'])->name('password.update');
     });
+
+    // 受講生メモの管理（コーチ・管理者）  20261230 追加  MN
+    Route::post('/enrollments/{enrollment}/notes', [EnrollmentNoteController::class, 'store'])
+        ->name('enrollments.notes.store');
+    Route::get('/enrollment-notes/{note}/edit', [EnrollmentNoteController::class, 'edit'])
+        ->name('enrollment-notes.edit');
+    Route::patch('/enrollment-notes/{note}', [EnrollmentNoteController::class, 'update'])
+        ->name('enrollment-notes.update');
+    Route::delete('/enrollment-notes/{note}', [EnrollmentNoteController::class, 'destroy'])
+        ->name('enrollment-notes.destroy');
 });
 
 // ============================================================
