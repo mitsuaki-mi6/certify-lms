@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
             QaReplySeeder::class,  // 20261130 追加  MN
             NotificationSeeder::class,  // 20261225 追加  MN
             EnrollmentGoalSeeder::class,  // 20261227 追加  MN
+            EnrollmentNoteSeeder::class,  // 20261230 追加  MN
         ]);
     }
 }
