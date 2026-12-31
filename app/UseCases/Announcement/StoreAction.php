@@ -98,7 +98,7 @@ final class StoreAction
                 ->where('status', UserStatus::InProgress)
                 ->whereHas('enrollments', function ($query) use ($targetCertificationId): void {
                     $query->where('certification_id', $targetCertificationId)
-                        ->where('status', EnrollmentStatus::Active);
+                        ->where('status', EnrollmentStatus::Learning);
                 })
                 ->orderBy('id')
                 ->get(),
