@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\Auth\OnboardingController;
 use App\Http\Controllers\BrowseController;
 use App\Http\Controllers\CertificationCatalogController;
@@ -17,15 +18,15 @@ use App\Http\Controllers\EnrollmentGoalController;
 use App\Http\Controllers\EnrollmentManagementController;
 use App\Http\Controllers\EnrollmentNoteController;
 use App\Http\Controllers\InvitationController;
-use App\Http\Controllers\LearningHourTargetController;
-use App\Http\Controllers\MeetingController; // 20261208 追加 MN
+use App\Http\Controllers\LearningHourTargetController; // 20261208 追加 MN
+use App\Http\Controllers\MeetingController;
 use App\Http\Controllers\MeetingPackController;
 use App\Http\Controllers\MeetingQuotaHistoryController;
 use App\Http\Controllers\MockExamAnswerController;
 use App\Http\Controllers\MockExamCatalogController;
 use App\Http\Controllers\MockExamController;
-use App\Http\Controllers\MockExamQuestionController;
-use App\Http\Controllers\MockExamSessionController; // 20261225 MN 追記
+use App\Http\Controllers\MockExamQuestionController; // 20261225 MN 追記
+use App\Http\Controllers\MockExamSessionController;
 use App\Http\Controllers\MockExamSessionMonitorController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\PartController;
@@ -43,15 +44,15 @@ use App\Http\Controllers\SectionProgressController;
 use App\Http\Controllers\SectionQuestionAnswerController;
 use App\Http\Controllers\SectionQuestionController;
 use App\Http\Controllers\SectionQuizController;
-use App\Http\Controllers\SectionQuizResultController;
-use App\Http\Controllers\Settings\AvailabilityController as SettingsAvailabilityController;  // 20261130 追加  MN
+use App\Http\Controllers\SectionQuizResultController;  // 20261130 追加  MN
+use App\Http\Controllers\Settings\AvailabilityController as SettingsAvailabilityController; // 20261130 追加  MN
 use App\Http\Controllers\Settings\AvatarController; // 20261130 追加  MN
-use App\Http\Controllers\Settings\PasswordController; // 20261130 追加  MN
-use App\Http\Controllers\Settings\ProfileController; // 20261228 追加  MN
+use App\Http\Controllers\Settings\PasswordController; // 20261228 追加  MN
+use App\Http\Controllers\Settings\ProfileController; // 20261229 追加 MN
 use App\Http\Controllers\Settings\SettingsDefaultEnrollmentController; // 20261229 追加 MN
 use App\Http\Controllers\UserController; // 20261229 追加 MN
-use App\Http\Controllers\WeakDrillController; // 20261229 追加 MN
-use App\Http\Controllers\WeakDrillResultController;  // 20261230 追加  MN
+use App\Http\Controllers\WeakDrillController;  // 20261230 追加  MN
+use App\Http\Controllers\WeakDrillResultController;  // 20261231 追加  MN
 use Illuminate\Support\Facades\Route;  // 20261215 追加  MN
 
 Route::get('/', function () {
@@ -265,6 +266,12 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->group(function () {
     Route::post('plans/{plan}/publish', [PlanController::class, 'publish'])->name('admin.plans.publish');
     Route::post('plans/{plan}/archive', [PlanController::class, 'archive'])->name('admin.plans.archive');
     Route::post('plans/{plan}/unarchive', [PlanController::class, 'unarchive'])->name('admin.plans.unarchive');
+
+    // お知らせ配信（管理者）  20261231 追加 MN
+    Route::get('announcements', [AnnouncementController::class, 'index'])->name('admin.announcements.index');
+    Route::get('announcements/create', [AnnouncementController::class, 'create'])->name('admin.announcements.create');
+    Route::post('announcements', [AnnouncementController::class, 'store'])->name('admin.announcements.store');
+    Route::get('announcements/{announcement}', [AnnouncementController::class, 'show'])->name('admin.announcements.show');
 });
 
 // ============================================================
