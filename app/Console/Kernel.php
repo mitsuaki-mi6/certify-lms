@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Console;
 
+use App\Console\Commands\Mentoring\SendMeetingRemindersCommand;
+use App\Notifications\MeetingReminderNotification;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 
@@ -30,6 +32,22 @@ class Kernel extends ConsoleKernel
 
         // 終了時刻超過の reserved 面談を completed に自動遷移(15 分間隔でリアルタイム性確保)
         $schedule->command('meetings:auto-complete')->cron('*/15 * * * *')->withoutOverlapping(5);
+
+        // 面談前日リマインダー：毎日 09:00（JST）に翌日の予約済み面談へ送信する  20270102  追加  MN
+        $schedule->command(SendMeetingRemindersCommand::class, [
+            '--window' => MeetingReminderNotification::WINDOW_EVE,
+        ])
+            ->timezone('Asia/Tokyo')
+            ->dailyAt('09:00')
+            ->withoutOverlapping(5);
+
+        // 面談 1 時間前リマインダー：5 分間隔で対象ウィンドウ（55〜65分前）を巡回する  20270102  追加  MN
+        $schedule->command(SendMeetingRemindersCommand::class, [
+            '--window' => MeetingReminderNotification::WINDOW_ONE_HOUR_BEFORE,
+        ])
+            ->timezone('Asia/Tokyo')
+            ->cron('*/5 * * * *')
+            ->withoutOverlapping(5);
     }
 
     /**
